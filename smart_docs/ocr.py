@@ -21,4 +21,8 @@ class TesseractAdapter:
         self.lang = lang
 
     def extract_text(self, path: Path) -> str:
-        raise NotImplementedError
+        from PIL import Image
+        import pytesseract
+
+        with Image.open(path) as image:
+            return pytesseract.image_to_string(image, lang=self.lang).strip()
